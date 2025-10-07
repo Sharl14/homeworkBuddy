@@ -1,0 +1,258 @@
+/* Homework Buddy styles - kid friendly and animated */
+:root {
+  --bg: linear-gradient(180deg, #e0f7fa 0%, #fffde7 40%, #ffe0b2 100%);
+  --accent: #ff7043;
+  --muted: #6b6b6b;
+  --card: #ffffff;
+  --glass: rgba(255, 255, 255, 0.7);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root,
+.app {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #233;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icon-btn {
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.icon-btn:hover {
+  transform: scale(1.06);
+}
+.stage {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  align-items: stretch;
+}
+.side-panel {
+  width: 260px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.7)
+  );
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(80, 80, 80, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+.character {
+  display: flex;
+  justify-content: center;
+}
+.character svg {
+  width: 160px;
+  height: 160px;
+  transform-origin: 50% 50%;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.welcome h2 {
+  margin: 8px 0 2px;
+}
+.badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.badge {
+  background: var(--glass);
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.content {
+  flex: 1;
+}
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(60, 60, 60, 0.06);
+}
+.choice-grid {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.big-btn {
+  flex: 1;
+  padding: 18px 24px;
+  border-radius: 12px;
+  border: 0;
+  font-size: 20px;
+  background: linear-gradient(90deg, #ffd54f, #ffab40);
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255, 160, 0, 0.12);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.big-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+.activity {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.placeholder {
+  text-align: center;
+  color: var(--muted);
+}
+.footer {
+  text-align: center;
+  padding: 12px;
+  color: #444;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.12));
+  backdrop-filter: blur(3px);
+  z-index: 40;
+}
+.modal-card {
+  width: 360px;
+  background: linear-gradient(180deg, #fff, #fffef6);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+}
+.modal input,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #eee;
+}
+.modal .primary {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(90deg, #66bb6a, #43a047);
+  border: 0;
+  color: white;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.modal .hint {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.modal.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Activity styles */
+.task {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.opt-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 2px solid #f0f0f0;
+  background: linear-gradient(180deg, #fff, #fffef8);
+  cursor: pointer;
+  min-width: 70px;
+}
+.opt-btn.correct {
+  border-color: #43a047;
+  background: linear-gradient(180deg, #e8f5e9, #c8e6c9);
+}
+.opt-btn.wrong {
+  border-color: #e53935;
+  background: linear-gradient(180deg, #ffebee, #ffcdd2);
+}
+.hint-text {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Confetti canvas */
+.confetti {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .stage {
+    flex-direction: column;
+    padding: 12px;
+  }
+  .side-panel {
+    width: auto;
+    order: 2;
+  }
+}

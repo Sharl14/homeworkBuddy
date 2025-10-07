@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homework Buddy</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="logo">🏡 Homework Buddy</div>
+        <div class="controls">
+          <button id="voiceBtn" class="icon-btn" title="Hear instructions">
+            🔊
+          </button>
+          <button id="micBtn" class="icon-btn" title="Speak answer">🎤</button>
+          <button id="restartBtn" class="icon-btn" title="Change user">
+            🔁
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <aside class="side-panel">
+          <div class="character">
+            <!-- Simple friendly SVG character -->
+            <svg
+              viewBox="0 0 200 200"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#ffcc80" />
+                  <stop offset="100%" stop-color="#ffd54f" />
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="80" r="48" fill="url(#g)" class="face" />
+              <circle cx="82" cy="72" r="6" fill="#333" />
+              <circle cx="118" cy="72" r="6" fill="#333" />
+              <path
+                d="M78 92 q22 18 44 0"
+                stroke="#c45500"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <rect
+                x="40"
+                y="120"
+                width="120"
+                height="56"
+                rx="12"
+                fill="#6ec6ff"
+                class="body"
+              />
+              <circle cx="70" cy="150" r="8" fill="#fff" />
+              <circle cx="130" cy="150" r="8" fill="#fff" />
+            </svg>
+          </div>
+          <div class="welcome">
+            <h2 id="greeting">Welcome!</h2>
+            <p id="ageNote">Pick your activity to begin.</p>
+          </div>
+          <div class="badges">
+            <div class="badge">⭐ <span id="stars">0</span></div>
+            <div class="badge">🏆 <span id="wins">0</span></div>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="card choice-grid">
+            <button class="big-btn" id="mathBtn">Math</button>
+            <button class="big-btn" id="litBtn">Literacy</button>
+          </div>
+
+          <div id="activityArea" class="card activity" aria-live="polite">
+            <div class="placeholder">
+              <h3>Choose Math or Literacy</h3>
+              <p>
+                Homework Buddy adapts to the selected age. Use the mic to speak
+                answers if you like.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <small>Designed with ❤️ for curious kids • Offline-friendly</small>
+      </footer>
+
+      <!-- Login / Age modal -->
+      <div id="loginModal" class="modal show">
+        <div class="modal-card">
+          <h2>Hi! I'm Homework Buddy 👋</h2>
+          <p>Tell me your name and age so I can pick fun activities for you.</p>
+          <label for="nameInput">Name</label>
+          <input id="nameInput" placeholder="Your name" />
+          <label for="ageSelect">Age</label>
+          <select id="ageSelect">
+            <option value="3">3 - 5</option>
+            <option value="6">6 - 8</option>
+            <option value="9">9 - 11</option>
+            <option value="12">12+</option>
+          </select>
+          <div class="modal-actions">
+            <button id="startBtn" class="primary">Start!</button>
+          </div>
+          <p class="hint">
+            Tip: You can use the microphone (🎤) to speak answers if your
+            browser supports it.
+          </p>
+        </div>
+      </div>
+
+      <!-- Canvas for confetti -->
+      <canvas id="confettiCanvas" class="confetti" aria-hidden="true"></canvas>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
